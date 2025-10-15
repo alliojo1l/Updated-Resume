@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Curriculum Vitae - Alli Tijani</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Download Button -->
+  <div class="download-btn-container">
+    <button id="downloadPDF"><i class="fa fa-download"></i> Download CV as PDF</button>
+  </div>
+
+  <!-- CV Content -->
+  <div class="cv-container" id="cv">
+    <header>
+      <img src="asset/images/alli pic.jpg" alt="Profile Photo">
+      <div>
+        <h1>Alli Tijani</h1>
+        <p><em>Motivated & Dedicated Individual</em></p>
+      </div>
+    </header>
+
+    <div class="contact">
+      <div><i class="fa fa-map-marker-alt"></i> 6, Betty Pride, Ajao Estate Isolo, Lagos</div>
+      <div><i class="fa fa-phone"></i> 07046802858</div>
+      <div><i class="fa fa-envelope"></i> example@email.com</div>
+      <div><i class="fa fa-globe"></i> linkedin.com/in/yourprofile</div>
+    </div>
+
+    <div class="section">
+      <h2>Objective</h2>
+      <p>Motivated and dedicated individual seeking challenging opportunities where I can apply my skills and contribute effectively to the success of the organization.</p>
+    </div>
+
+    <div class="section">
+      <h2>Personal Details</h2>
+      <ul>
+        <li><strong>Date of Birth:</strong> 5th September 2006</li>
+        <li><strong>Marital Status:</strong> Single</li>
+        <li><strong>Nationality:</strong> Nigerian</li>
+        <li><strong>Religion:</strong> Islam</li>
+        <li><strong>Gender:</strong> Male</li>
+        <li><strong>State of Origin:</strong> Oyo State</li>
+        <li><strong>LGA:</strong> South East</li>
+        <li><strong>Languages:</strong> English</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Education</h2>
+      <ul>
+        <li><strong>K.O.K Nursery and Primary School</strong> – First School Leaving Certificate (2015)</li>
+        <li><strong>Ajao Estate Senior Grammar School</strong> – Senior Secondary Certificate (WASSCE) (2021)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Work Experience</h2>
+      <ul>
+        <li><strong>VINAM Hotel</strong> – Waiter (2021 – 2022)</li>
+        <li><strong>OK Food Company, Five Star</strong> – Staff Member (2022 – 2023)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Skills</h2>
+      <ul>
+        <li>Teamwork & Communication</li>
+        <li>Customer Service</li>
+        <li>Football</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Interests</h2>
+      <ul>
+        <li>Entertainment</li>
+        <li>Dancing</li>
+        <li>Listening to Music</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Reference</h2>
+      <p>Tijani Kafayat Adeola</p>
+    </div>
+  </div>
+
+  <!-- html2pdf.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    const downloadBtn = document.getElementById("downloadPDF");
+    const cvElement = document.getElementById("cv");
+
+    downloadBtn.addEventListener("click", () => {
+      const options = {
+        margin:       0.5,
+        filename:     'Alli-Tijani-CV.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'A4', orientation: 'portrait' }
+      };
+      html2pdf().set(options).from(cvElement).save();
+    });
+  </script>
+</body>
+</html>
